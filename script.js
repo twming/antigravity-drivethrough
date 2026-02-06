@@ -15,6 +15,59 @@ const orderSummary = document.getElementById('order-summary');
 const cartList = document.getElementById('cart-list');
 const totalPriceEl = document.getElementById('total-price');
 const payBtn = document.getElementById('pay-btn');
+const micBtn = document.getElementById('mic-btn');
+
+// Speech Recognition
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition;
+let isListening = false;
+
+if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.lang = 'en-US';
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+        isListening = true;
+        micBtn.classList.add('listening');
+        addMessage("Listening... 🎤", "bot");
+    };
+
+    recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        addMessage(transcript, "user");
+        processInput(transcript);
+    };
+
+    recognition.onerror = (event) => {
+        console.error("Speech recognition error:", event.error);
+        stopListening();
+    };
+
+    recognition.onend = () => {
+        stopListening();
+    };
+}
+
+function startListening() {
+    if (recognition && !isListening) {
+        recognition.start();
+    }
+}
+
+function stopListening() {
+    isListening = false;
+    micBtn.classList.remove('listening');
+}
+
+// Text to Speech
+function speak(text) {
+    // Strip HTML tags for speech
+    const cleanText = text.replace(/<[^>]*>?/gm, '');
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+    window.speechSynthesis.speak(utterance);
+}
 
 function addMessage(text, sender = 'bot') {
     const msgDiv = document.createElement('div');
@@ -31,6 +84,10 @@ function addMessage(text, sender = 'bot') {
 
     chatWindow.appendChild(msgDiv);
     chatWindow.scrollTop = chatWindow.scrollHeight;
+
+    if (sender === 'bot') {
+        speak(text);
+    }
 }
 
 function showMenu() {
@@ -177,6 +234,18 @@ chatForm.addEventListener('submit', (e) => {
 
 payBtn.addEventListener('click', () => {
     handleCheckout();
+});
+
+micBtn.addEventListener('click', () => {
+    if (!SpeechRecognition) {
+        addMessage("I'm sorry, voice recognition is not supported in this browser.", "bot");
+        return;
+    }
+    if (isListening) {
+        recognition.stop();
+    } else {
+        startListening();
+    }
 });
 
 // Show menu at the start
