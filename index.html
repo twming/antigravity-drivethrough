@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive-Thru Chatbot</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="icon">🍔</span>
+                <h1>SonicBite Drive-Thru</h1>
+            </div>
+            <div class="status-indicator">
+                <span class="dot"></span> Online
+            </div>
+        </header>
+
+        <main id="chat-window">
+            <div class="message bot">
+                <div class="avatar">🤖</div>
+                <div class="content">
+                    <p>Welcome to SonicBite! 🍟 I'm your AI assistant. What can I get for you today?</p>
+                    <div class="menu-hint">Tip: You can say "Show menu" to see our options.</div>
+                </div>
+            </div>
+        </main>
+
+        <section id="order-summary" class="hidden">
+            <h3>Your Order</h3>
+            <ul id="cart-list"></ul>
+            <div class="total-row">
+                <span>Total Amount:</span>
+                <span id="total-price">$0.00</span>
+            </div>
+            <button id="pay-btn" class="pay-button">Pay Now</button>
+        </section>
+
+        <footer>
+            <form id="chat-form">
+                <input type="text" id="user-input" placeholder="Type your order here..." autocomplete="off">
+                <button type="submit">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                    </svg>
+                </button>
+            </form>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
